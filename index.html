@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>FXB | متجر النظارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#"><img src="assets/fxb-logo.jpg" alt="FXB"><span>FXB <small>مجموعة النظارات</small></span></a>
+ <nav><a href="#collection">المنتجات</a><a href="#offer">العرض</a><a href="#order">اطلب الآن</a></nav>
+ <a class="top-cta" href="#collection">اكتشف المجموعة <b>←</b></a>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-glow"></div><div class="hero-copy">
+  <span class="eyebrow">FXB EYEWEAR COLLECTION</span>
+  <h1>نظرتك…<br><em>تستاهل التميّز.</em></h1>
+  <p>اختاري الموديل اللي يعجبك من مجموعتنا واطلبيه بسهولة، التوصيل متوفر لجميع الولايات.</p>
+  <div class="hero-actions"><a class="btn primary" href="#collection">شوفي المجموعة <span>←</span></a><a class="btn ghost" href="#offer">اكتشف العرض</a></div>
+  <div class="hero-points"><span>✦ تشكيلة متنوعة</span><span>✦ طلب سهل وسريع</span><span>✦ توصيل للولايات</span></div>
+ </div>
+ <div class="hero-visual"><div class="hero-frame"><img src="assets/01.jpg" alt="نظارات FXB"></div><div class="floating-tag">FXB <small>STYLE COLLECTION</small></div></div>
+</section>
+<section class="offer" id="offer"><div class="offer-kicker">عرض خاص لفترة محدودة</div><div class="offer-main"><div><span class="offer-small">اختاري أكثر… واستفيدي أكثر</span><h2>زوج نظارات<br><strong>+ هدية مجانية</strong></h2></div><div class="offer-price"><del>5,200 دج</del><b>4,900 <small>دج</small></b><span>بدل 2,600 دج للقطعة</span></div></div><div class="offer-bottom"><span>قطعة واحدة: 2,600 دج</span><span>قطعتين: 4,900 دج + هدية</span><a href="#collection">اختاري موديلاتك ←</a></div></section>
+<section class="section-head" id="collection"><div><span class="eyebrow">THE FXB SELECTION</span><h2>اكتشف المجموعة</h2><p>27 موديل مختارين باش تلقاي الستايل اللي يناسبك.</p></div><div class="count-pill">27 <span>منتج</span></div></section>
+<section class="grid" id="products"></section>
+<section class="order-section" id="order">
+ <div class="order-intro"><span class="eyebrow">SECURE YOUR ORDER</span><h2>كمّل طلبك<br><em>في خطوات بسيطة.</em></h2><p>اختاري المنتجات، عمّري معلوماتك، وشوفي السعر النهائي مع التوصيل قبل تأكيد الطلب.</p><div class="order-note">🔒 معلوماتك تُستخدم لمعالجة طلبك فقط.</div></div>
+ <form id="orderForm" class="order-card">
+  <h3>معلومات الطلب</h3><div class="selected-box" id="selectedBox"><span>ما زلتِ ما اخترتي حتى موديل</span></div>
+  <div class="form-grid">
+   <label>الاسم واللقب<input name="fullName" required minlength="3" placeholder="اكتبي الاسم واللقب"></label>
+   <label>رقم الهاتف<input name="phone" inputmode="numeric" maxlength="10" required placeholder="__________" pattern="0[567][0-9]{8}" title="أدخلي 10 أرقام، يبدأ الرقم بـ05 أو 06 أو 07"></label>
+   <label class="full">تأكيد رقم الهاتف<input name="phoneConfirm" inputmode="numeric" maxlength="10" required placeholder="__________" pattern="0[567][0-9]{8}" title="أعيدي كتابة رقم الهاتف من 10 أرقام"></label>
+   <label>الولاية<select name="wilaya" id="wilaya" required><option value="">اختاري الولاية</option></select></label>
+   <label>طريقة التوصيل<select name="delivery" id="delivery" required><option value="home">للمنزل</option><option value="desk">للمكتب (Stop Desk)</option></select></label>
+   <label class="full" id="addressWrap">البلدية والعنوان بالتفصيل<input name="address" id="address" placeholder="اكتبي البلدية، الحي، والعنوان"></label>
+  </div>
+  <div class="totals"><div><span>ثمن المنتجات</span><b id="itemsPrice">0 دج</b></div><div><span>سعر التوصيل</span><b id="shippingPrice">—</b></div><div class="grand"><span>المبلغ النهائي</span><b id="grandTotal">—</b></div></div>
+  <button class="submit" type="submit" id="submitBtn">تأكيد الطلب</button><p class="form-hint" id="formHint">بعد تأكيد الطلب، ستظهر لك حالة الإرسال بوضوح. استقبال الطلبات عبر واتساب قيد الإعداد حالياً.</p>
+  <div class="status" id="status" role="status"></div>
+ </form>
+</section>
+</main>
+<div class="image-modal" id="imageModal" aria-hidden="true" role="dialog" aria-label="عرض تفاصيل النظارة">
+ <button class="modal-close" type="button" aria-label="إغلاق">×</button>
+ <img id="modalImage" src="" alt="صورة النظارة كاملة">
+ <p id="modalCaption"></p>
+</div>
+<footer><div class="footer-brand">FXB</div><p>أناقة تختارها… وطلبية توصلك.</p><small>© 2026 FXB — جميع الحقوق محفوظة</small></footer>
+<script>window.FXB_PRODUCTS = [{"id": 1, "name": "نظارات FXB — موديل 01", "image": "assets/01.jpg"}, {"id": 2, "name": "نظارات FXB — موديل 02", "image": "assets/02.jpg"}, {"id": 3, "name": "نظارات FXB — موديل 03", "image": "assets/03.jpg"}, {"id": 4, "name": "نظارات FXB — موديل 04", "image": "assets/04.jpg"}, {"id": 5, "name": "نظارات FXB — موديل 05", "image": "assets/05.jpg"}, {"id": 6, "name": "نظارات FXB — موديل 06", "image": "assets/06.jpg"}, {"id": 7, "name": "نظارات FXB — موديل 07", "image": "assets/07.jpg"}, {"id": 8, "name": "نظارات FXB — موديل 08", "image": "assets/08.jpg"}, {"id": 9, "name": "نظارات FXB — موديل 09", "image": "assets/09.jpg"}, {"id": 10, "name": "نظارات FXB — موديل 10", "image": "assets/10.jpg"}, {"id": 11, "name": "نظارات FXB — موديل 11", "image": "assets/11.jpg"}, {"id": 12, "name": "نظارات FXB — موديل 12", "image": "assets/12.jpg"}, {"id": 13, "name": "نظارات FXB — موديل 13", "image": "assets/13.jpg"}, {"id": 14, "name": "نظارات FXB — موديل 14", "image": "assets/14.jpg"}, {"id": 15, "name": "نظارات FXB — موديل 15", "image": "assets/15.jpg"}, {"id": 16, "name": "نظارات FXB — موديل 16", "image": "assets/16.jpg"}, {"id": 17, "name": "نظارات FXB — موديل 17", "image": "assets/17.jpg"}, {"id": 18, "name": "نظارات FXB — موديل 18", "image": "assets/18.jpg"}, {"id": 19, "name": "نظارات FXB — موديل 19", "image": "assets/19.jpg"}, {"id": 20, "name": "نظارات FXB — موديل 20", "image": "assets/20.jpg"}, {"id": 21, "name": "نظارات FXB — موديل 21", "image": "assets/21.jpg"}, {"id": 22, "name": "نظارات FXB — موديل 22", "image": "assets/22.jpg"}, {"id": 23, "name": "نظارات FXB — موديل 23", "image": "assets/23.jpg"}, {"id": 24, "name": "نظارات FXB — موديل 24", "image": "assets/24.jpg"}, {"id": 25, "name": "نظارات FXB — موديل 25", "image": "assets/25.jpg"}, {"id": 26, "name": "نظارات FXB — موديل 26", "image": "assets/26.jpg"}, {"id": 27, "name": "نظارات FXB — موديل 27", "image": "assets/27.jpg"}]; window.FXB_SHIPPING = {"أدرار": [1100, 750], "الشلف": [700, 400], "الأغواط": [900, 550], "أم البواقي": [800, 450], "باتنة": [800, 450], "بجاية": [700, 450], "بسكرة": [900, 550], "بشار": [1100, 700], "البليدة": [500, 350], "البويرة": [650, 450], "تمنراست": [1500, 1100], "تبسة": [800, 500], "تلمسان": [800, 450], "تيارت": [800, 450], "تيزي وزو": [650, 400], "الجزائر": [500, 350], "الجلفة": [900, 550], "جيجل": [700, 450], "سطيف": [700, 450], "سعيدة": [800, 450], "سكيكدة": [700, 450], "سيدي بلعباس": [700, 450], "عنابة": [700, 450], "قالمة": [800, 450], "قسنطينة": [700, 450], "المدية": [650, 450], "مستغانم": [700, 450], "المسيلة": [800, 500], "معسكر": [700, 450], "ورقلة": [1000, 600], "وهران": [700, 400], "البيض": [1000, 700], "إليزي": [1500, 1050], "برج بوعريريج": [700, 450], "بومرداس": [450, 300], "الطارف": [800, 450], "تندوف": [1300, 750], "تيسمسيلت": [800, 450], "الوادي": [900, 550], "خنشلة": [800, 500], "سوق أهراس": [800, 500], "تيبازة": [600, 350], "ميلة": [700, 450], "عين الدفلى": [700, 450], "النعامة": [1000, 600], "عين تموشنت": [700, 450], "غرداية": [1000, 550], "غليزان": [700, 450], "تيميمون": [1300, 750], "أولاد جلال": [900, 550], "بني عباس": [1300, 800], "عين صالح": [1400, 950], "تقرت": [950, 600], "جانت": [2200, 1550], "المغير": [950, 600], "المنيعة": [1000, 550]};</script>
+<script src="app.js"></script>
+</body></html>
