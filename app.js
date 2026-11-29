@@ -155,7 +155,8 @@ $('#orderForm').addEventListener('submit', async e => {
   status.className = 'status';
   status.textContent = '';
 
-  const f = new FormData(e.currentTarget);
+  const form = e.currentTarget;
+const f = new FormData(form);
   const phone = f.get('phone').trim();
   const confirm = f.get('phoneConfirm').trim();
   const t = totals();
@@ -254,7 +255,7 @@ $('#orderForm').addEventListener('submit', async e => {
     status.textContent =
       'تم إرسال الطلب بنجاح إلى خدمة البريد الإلكتروني. سنتحقق من وصوله إلى إدارة FXB.';
 
-    e.currentTarget.reset();
+    form.reset();
     chosen.clear();
 
     grid.querySelectorAll('.choose').forEach(b => {
